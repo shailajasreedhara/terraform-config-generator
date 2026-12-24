@@ -1,0 +1,17 @@
+{
+  "environment": "qa",
+  "regions": ["us-east-1", "us-east-2"],
+  "workspaces": {
+    "ecs": {
+      "defaults": {"desired_count": 2, "cpu": 512, "memory": 1024, "image": "example/app:v1"},
+      "overrides": {"us-east-2": {"desired_count": 1}}
+    },
+    "database": {
+      "defaults": {"instance_class": "db.r6g.large", "reader_count": 1, "deletion_protection": true}
+    },
+    "network": {
+      "defaults": {"vpc_cidr": "10.10.0.0/16", "private_subnets": ["10.10.1.0/24", "10.10.2.0/24"]},
+      "overrides": {"us-east-2": {"vpc_cidr": "10.20.0.0/16", "private_subnets": ["10.20.1.0/24", "10.20.2.0/24"]}}
+    }
+  }
+}

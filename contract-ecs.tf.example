@@ -1,0 +1,21 @@
+variable "environment" {
+  type = string
+}
+variable "region" {
+  type = string
+}
+variable "desired_count" {
+  type = number
+}
+variable "cpu" {
+  type = number
+}
+variable "memory" {
+  type = number
+}
+variable "image" {
+  type = string
+}
+output "service_settings" {
+  value = { environment = var.environment, region = var.region, desired_count = var.desired_count, cpu = var.cpu, memory = var.memory, image = var.image }
+}

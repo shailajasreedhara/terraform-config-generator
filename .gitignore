@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+.venv/
+.terraform/
+*.tfstate*
+generated/
+events.json

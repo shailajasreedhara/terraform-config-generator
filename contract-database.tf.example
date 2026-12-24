@@ -1,0 +1,18 @@
+variable "environment" {
+  type = string
+}
+variable "region" {
+  type = string
+}
+variable "instance_class" {
+  type = string
+}
+variable "reader_count" {
+  type = number
+}
+variable "deletion_protection" {
+  type = bool
+}
+output "database_settings" {
+  value = { environment = var.environment, region = var.region, instance_class = var.instance_class, reader_count = var.reader_count, deletion_protection = var.deletion_protection }
+}

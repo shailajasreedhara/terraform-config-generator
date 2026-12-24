@@ -1,0 +1,15 @@
+variable "environment" {
+  type = string
+}
+variable "region" {
+  type = string
+}
+variable "vpc_cidr" {
+  type = string
+}
+variable "private_subnets" {
+  type = list(string)
+}
+output "network_settings" {
+  value = { environment = var.environment, region = var.region, vpc_cidr = var.vpc_cidr, private_subnets = var.private_subnets }
+}
